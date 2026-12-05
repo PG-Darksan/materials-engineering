@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>材料工学アトラス — 結晶構造・状態図・応力ひずみ・熱処理を動く実験で学ぶWebサイト</title>
+  <meta
+    name="description"
+    content="材料工学（マテリアルズ・サイエンス）の核心である結晶構造（BCC/FCC/HCP）、X線回折（XRD）、拡散、応力-ひずみ線図、鉄-炭素（Fe-Fe3C）状態図、TTT熱処理、強化機構、破壊力学、アシュビーマップを動くシミュレーションと図解・クイズ・用語辞書で直感的に学べる無料Web学習サイト。"
+  />
+  <meta property="og:title" content="材料工学アトラス (Materials Engineering Atlas)" />
+  <meta
+    property="og:description"
+    content="3D結晶格子・XRD回折・引張試験・Fe-Fe3C状態図・TTT熱処理・アシュビーマップをブラウザで動かしながら学べる材料工学の総合Web学習サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/materials-engineering/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <!-- Sticky Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">材料工学アトラス</span>
+          <span class="brand-sub">Materials Engineering Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#overview">5大材料</a>
+        <a class="nav-link" href="#crystal">結晶・拡散</a>
+        <a class="nav-link" href="#mechanics">力学特性</a>
+        <a class="nav-link" href="#phase">状態図・熱処理</a>
+        <a class="nav-link" href="#strengthening">強化・破壊</a>
+        <a class="nav-link" href="#lab">材料選定</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-visitor-chip" id="header-visitor-chip" href="#visitor-counter" title="サイト累計来客数（クリックで詳細へ）">
+          <svg class="vc-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="vc-label">来客</span>
+          <span class="vc-value mono" id="header-visitor-count">...</span>
+        </a>
+
+        <button type="button" class="icon-btn" id="open-search-btn" aria-label="サイト内を検索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="kbd-hint">/</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" aria-label="テーマ切替">
+          <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <nav class="mobile-drawer-nav" aria-label="モバイルナビゲーション">
+      <a class="nav-link" href="#overview">4要素と5大材料</a>
+      <a class="nav-link" href="#crystal">結晶・拡散</a>
+      <a class="nav-link" href="#mechanics">力学特性</a>
+      <a class="nav-link" href="#phase">状態図・熱処理</a>
+      <a class="nav-link" href="#strengthening">強化と破壊</a>
+      <a class="nav-link" href="#lab">材料選定ラボ</a>
+      <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      <a class="nav-link" href="#visitor-counter">来客数カウンター</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section with Live 3D Crystal Lattice Visualizer -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">MATERIALS SCIENCE &amp; ENGINEERING ATLAS</p>
+          <h1 class="hero-title">原子の配列が性質を決め、<br />プロセスが構造をつくる。</h1>
+          <p class="hero-lead">
+            飛行機を飛ばす超軽量CFRP、極低温でも割れないLNGタンク鋼、1,600°Cで回る単結晶タービン翼、手のひらのシリコン半導体——現代文明の限界はつねに「材料」が決めてきました。結晶格子・状態図・応力ひずみ・熱処理・材料選定を、手で動かせる実験シミュレーターで体系的に学びましょう。
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#overview">第1章から学ぶ ↓</a>
+            <a class="btn btn-outline" href="#phase">鉄-炭素状態図を触る</a>
+            <a class="btn btn-outline" href="#lab">アシュビーマップへ</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="hero-metric-num">7 Chapters</span>
+              <span class="hero-metric-label">基礎から材料選定まで体系網羅</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">8 Live Labs</span>
+              <span class="hero-metric-label">3D格子・XRD・引張・相図・TTT</span>
+            </div>
+            <div>
+              <span class="hero-metric-num">15Q / 40 Terms</span>
+              <span class="hero-metric-label">解説付き確認クイズ＆用語辞書</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Crystal Lattice Widget -->
+        <div class="hero-lab-card" aria-label="3D結晶構造ビューワー">
+          <div class="hero-lab-top">
+            <div>
+              <div class="hero-lab-title" id="hero-lattice-title">BCC（体心立方格子）</div>
+              <div class="hero-lab-hint">ドラッグで3D回転 · 代表例：<span id="hero-lattice-examples">α-Fe, Cr, W, Mo</span></div>
+            </div>
+            <button type="button" class="chip-btn" id="hero-lattice-mode-btn">剛体球モード</button>
+          </div>
+
+          <div class="hero-canvas-wrap" id="hero-crystal-wrap">
+            <canvas id="hero-crystal-canvas" height="300" aria-label="3D結晶格子シミュレーション"></canvas>
+          </div>
+
+          <div class="hero-lab-controls">
+            <div class="tab-bar" role="tablist" aria-label="結晶構造切替">
+              <button type="button" class="tab-btn is-active" data-lattice="bcc" role="tab" aria-selected="true">BCC（体心立方）</button>
+              <button type="button" class="tab-btn" data-lattice="fcc" role="tab" aria-selected="false">FCC（面心立方）</button>
+              <button type="button" class="tab-btn" data-lattice="hcp" role="tab" aria-selected="false">HCP（六方最密）</button>
+            </div>
+            <div class="hero-lattice-stats">
+              <div class="stat-cell">
+                <span class="stat-cell-label">配位数 CN</span>
+                <span class="stat-cell-val" id="hero-stat-cn">8</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-label">充填率 APF</span>
+                <span class="stat-cell-val" id="hero-stat-apf">68%</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-label">格子内原子 Z</span>
+                <span class="stat-cell-val" id="hero-stat-z">2</span>
+              </div>
+              <div class="stat-cell">
+                <span class="stat-cell-label">格子関係</span>
+                <span class="stat-cell-val" id="hero-stat-rel">a=4r/√3</span>
+              </div>
+            </div>
+            <p style="font-size:0.81rem;color:var(--text-secondary);margin:0;" id="hero-lattice-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: Materials Tetrahedron, 5 Material Classes & Atomic Bonding
+         ==================================================================== -->
+    <section class="chapter" id="overview">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · PARADIGM &amp; CLASSIFICATION</p>
+          <h2 class="chapter-title">材料工学の4要素（正四面体）と5大材料</h2>
+          <p class="chapter-intro">
+            材料工学は「何でできているか」だけでなく、<strong>プロセス・構造・特性・性能</strong>の4要素を因果関係でつなぐ学問です。まずは全体地図と、原子結合から生まれる5大材料の違いを掴みましょう。
+          </p>
+        </div>
+
+        <!-- Materials Tetrahedron Interactive Panel -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">材料工学の正四面体（Materials Science Tetrahedron）</h3>
+              <p class="panel-sub">各頂点をクリックして、4要素の役割と実際の工学事例を確認してください。</p>
+            </div>
+            <div class="tab-bar" id="tetra-tabs">
+              <button type="button" class="tab-btn is-active" data-tetra="process">プロセス</button>
+              <button type="button" class="tab-btn" data-tetra="structure">構造</button>
+              <button type="button" class="tab-btn" data-tetra="properties">特性</button>
+              <button type="button" class="tab-btn" data-tetra="performance">性能</button>
+            </div>
+          </div>
+
+          <div class="tetra-layout">
+            <svg class="tetra-svg" viewBox="0 0 380 300" role="img" aria-label="材料工学の正四面体図">
+              <!-- Tetrahedron edges -->
+              <g stroke="var(--border-strong)" stroke-width="2" fill="none">
+                <polygon points="190,34 54,248 326,248" />
+                <line x1="190" y1="34" x2="190" y2="178" />
+                <line x1="54" y1="248" x2="190" y2="178" />
+                <line x1="326" y1="248" x2="190" y2="178" />
+              </g>
+              <text x="190" y="138" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--text-muted)">CHARACTERIZATION</text>
+              <text x="190" y="153" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">（XRD・SEM・TEM評価）</text>
+
+              <!-- Node: Structure (Top) -->
+              <g class="tetra-node" data-tetra-node="structure" transform="translate(190,34)">
+                <circle r="24" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="2" />
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">構造</text>
+              </g>
+              <!-- Node: Process (Bottom Left) -->
+              <g class="tetra-node is-active" data-tetra-node="process" transform="translate(54,248)">
+                <circle r="26" fill="var(--accent-primary)" stroke="var(--accent-primary)" stroke-width="2" />
+                <text y="4" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">プロセス</text>
+              </g>
+              <!-- Node: Properties (Bottom Right) -->
+              <g class="tetra-node" data-tetra-node="properties" transform="translate(326,248)">
+                <circle r="24" fill="var(--bg-surface)" stroke="var(--accent-teal)" stroke-width="2" />
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">特性</text>
+              </g>
+              <!-- Node: Performance (Inner Apex) -->
+              <g class="tetra-node" data-tetra-node="performance" transform="translate(190,188)">
+                <circle r="24" fill="var(--bg-surface)" stroke="var(--accent-warm)" stroke-width="2" />
+                <text y="4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">性能</text>
+              </g>
+            </svg>
+
+            <div class="tetra-detail-box" id="tetra-detail-box">
+              <div class="tetra-detail-tag" id="tetra-code">PROCESSING · プロセス</div>
+              <h4 style="font-size:1.08rem;margin-bottom:8px;" id="tetra-title"></h4>
+              <p style="font-size:0.89rem;margin-bottom:10px;" id="tetra-summary"></p>
+              <p style="font-size:0.85rem;color:var(--text-primary);margin-bottom:0;" id="tetra-relation"></p>
+              <ul class="tetra-examples" id="tetra-examples"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Major Material Classes -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">工学材料の5大分類</h3>
+              <p class="panel-sub">原子間の結合様式が、金属・セラミックス・高分子・複合材料・半導体の個性を決めています。</p>
+            </div>
+          </div>
+          <div class="mat-cards-grid" id="material-classes-grid"></div>
+        </div>
+
+        <!-- Atomic Bonding Comparison Table -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">原子結合の種類とマクロ物性の対応表</h3>
+              <p class="panel-sub">結合エネルギーが大きいほど融点とヤング率が高くなり、結合の方向性が強いほど硬く脆くなります。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>結合様式</th>
+                  <th>結合メカニズム</th>
+                  <th>結合エネルギー</th>
+                  <th>融点・耐熱</th>
+                  <th>延性・破壊様式</th>
+                  <th>電気伝導性</th>
+                  <th>代表例</th>
+                </tr>
+              </thead>
+              <tbody id="bonding-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: Crystal Structure, XRD, Defects & Diffusion
+         ==================================================================== -->
+    <section class="chapter" id="crystal">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · CRYSTALLOGRAPHY, DEFECTS &amp; DIFFUSION</p>
+          <h2 class="chapter-title">結晶構造・X線回折（XRD）・結晶欠陥・原子拡散</h2>
+          <p class="chapter-intro">
+            原子が規則正しく並ぶ「結晶」の幾何学をX線回折で読み解き、現実の材料を支配する「結晶欠陥」と高温での「原子拡散（浸炭・焼結）」をシミュレーションで体感しましょう。
+          </p>
+        </div>
+
+        <!-- XRD Bragg Diffraction Simulator -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">ブラッグの法則・X線回折（XRD）シミュレーター</h3>
+              <p class="panel-sub">結晶構造と格子定数 a、X線波長 λ を変えると、消滅則に従う回折ピーク (hkl) の位置がリアルタイムに変化します。</p>
+            </div>
+            <div class="formula-box">nλ = 2d<sub>hkl</sub> sin θ</div>
+          </div>
+
+          <div class="split-sim">
+            <div class="canvas-frame">
+              <canvas id="xrd-canvas" height="270" aria-label="X線回折パターンシミュレーター"></canvas>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="control-group">
+                <label class="control-label" for="xrd-preset"><span>金属プリセット（結晶構造）</span></label>
+                <select class="select-field" id="xrd-preset">
+                  <option value="cu">Cu（銅 · FCC · a = 3.615 Å）</option>
+                  <option value="al">Al（アルミニウム · FCC · a = 4.050 Å）</option>
+                  <option value="fe">α-Fe（鉄 · BCC · a = 2.866 Å）</option>
+                  <option value="w">W（タングステン · BCC · a = 3.165 Å）</option>
+                  <option value="ti">α-Ti（チタン · HCP · a = 2.951 Å）</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="xrd-a-slider">
+                  <span>格子定数 a (Å)</span>
+                  <span class="control-val" id="xrd-a-val">3.615 Å</span>
+                </label>
+                <input type="range" id="xrd-a-slider" min="2.40" max="4.60" step="0.005" value="3.615" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label"><span>X線管球（波長 λ）</span></label>
+                <div class="tab-bar" id="xrd-lambda-tabs">
+                  <button type="button" class="tab-btn is-active" data-lambda="1.5406">Cu Kα (1.5406 Å)</button>
+                  <button type="button" class="tab-btn" data-lambda="0.7107">Mo Kα (0.7107 Å)</button>
+                </div>
+              </div>
+
+              <div class="note-callout" id="xrd-peaks-summary"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Dimensional Crystal Defects -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">結晶欠陥の4次元分類 — 「完璧ではないからこそ材料は役に立つ」</h3>
+              <p class="panel-sub">欠陥は単なる不良ではありません。転位があるから金属を加工でき、固溶原子や粒界があるから鋼が強くなり、ドーパントがあるから半導体が動きます。</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <article class="defect-card">
+              <span class="defect-dim">0D · 点欠陥 (Point Defects)</span>
+              <h4>空孔・置換型・侵入型原子</h4>
+              <div class="defect-diagram">
+                <svg viewBox="0 0 180 74" width="180" height="74" aria-hidden="true">
+                  <g fill="var(--accent-primary)" opacity="0.8">
+                    <circle cx="26" cy="18" r="7"/><circle cx="60" cy="18" r="7"/><circle cx="94" cy="18" r="7"/><circle cx="128" cy="18" r="7"/><circle cx="156" cy="18" r="7"/>
+                    <circle cx="26" cy="46" r="7"/><circle cx="94" cy="46" r="7"/><circle cx="156" cy="46" r="7"/>
+                  </g>
+                  <!-- Vacancy -->
+                  <circle cx="60" cy="46" r="7" fill="none" stroke="var(--accent-danger)" stroke-width="2" stroke-dasharray="3 2"/>
+                  <!-- Substitutional -->
+                  <circle cx="128" cy="46" r="9" fill="var(--accent-teal)"/>
+                  <!-- Interstitial -->
+                  <circle cx="111" cy="32" r="4.5" fill="var(--accent-warm)"/>
+                  <text x="60" y="68" text-anchor="middle" font-size="9" fill="var(--text-muted)">空孔</text>
+                  <text x="111" y="68" text-anchor="middle" font-size="9" fill="var(--accent-warm)">侵入</text>
+                  <text x="140" y="68" text-anchor="middle" font-size="9" fill="var(--accent-teal)">置換</text>
+                </svg>
+              </div>
+              <p>熱平衡空孔は原子拡散を可能にし、Fe格子に侵入したC原子は鉄を鋼へ変貌させます。SiへのP/Bドープも点欠陥制御です。</p>
+            </article>
+
+            <article class="defect-card">
+              <span class="defect-dim">1D · 線欠陥 (Line Defects)</span>
+              <h4>刃状転位・らせん転位</h4>
+              <div class="defect-diagram">
+                <svg viewBox="0 0 180 74" width="180" height="74" aria-hidden="true">
+                  <g stroke="var(--accent-primary)" stroke-width="1.6" opacity="0.75">
+                    <line x1="25" y1="10" x2="25" y2="62"/><line x1="55" y1="10" x2="55" y2="62"/>
+                    <line x1="90" y1="10" x2="90" y2="38" stroke="var(--accent-warm)" stroke-width="2.4"/>
+                    <line x1="125" y1="10" x2="125" y2="62"/><line x1="155" y1="10" x2="155" y2="62"/>
+                    <path d="M55,62 Q90,56 125,62" fill="none"/>
+                  </g>
+                  <text x="90" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-warm)">⊥</text>
+                  <text x="90" y="70" text-anchor="middle" font-size="9" fill="var(--text-muted)">余分半原子面（刃状転位）</text>
+                </svg>
+              </div>
+              <p>結晶内に差し込まれた余分な半原子面の端。絨毯のシワを送るように転位がすべることで、金属は割れずに塑性変形します。</p>
+            </article>
+
+            <article class="defect-card">
+              <span class="defect-dim">2D · 面欠陥 (Planar Defects)</span>
+              <h4>結晶粒界・双晶境界</h4>
+              <div class="defect-diagram">
+                <svg viewBox="0 0 180 74" width="180" height="74" aria-hidden="true">
+                  <polygon points="10,10 88,10 74,64 10,64" fill="var(--accent-primary-soft)" stroke="var(--accent-primary)" stroke-width="1.5"/>
+                  <polygon points="88,10 170,10 170,64 74,64" fill="var(--accent-teal-soft)" stroke="var(--accent-teal)" stroke-width="1.5"/>
+                  <g stroke="var(--accent-primary)" stroke-width="1" opacity="0.55">
+                    <line x1="24" y1="16" x2="66" y2="16"/><line x1="20" y1="30" x2="64" y2="30"/><line x1="16" y1="44" x2="60" y2="44"/>
+                  </g>
+                  <g stroke="var(--accent-teal)" stroke-width="1" opacity="0.55">
+                    <line x1="98" y1="16" x2="146" y2="40"/><line x1="92" y1="28" x2="140" y2="52"/><line x1="86" y1="40" x2="134" y2="62"/>
+                  </g>
+                  <text x="82" y="72" text-anchor="middle" font-size="9" fill="var(--text-muted)">方位が異なる粒の境界</text>
+                </svg>
+              </div>
+              <p>多結晶体で結晶方位が変わる境界。常温では転位を堰き止めて強度を上げますが、高温では粒界すべり（クリープ）の原因になります。</p>
+            </article>
+
+            <article class="defect-card">
+              <span class="defect-dim">3D · 体積欠陥 (Bulk Defects)</span>
+              <h4>析出物・ボイド・介在物</h4>
+              <div class="defect-diagram">
+                <svg viewBox="0 0 180 74" width="180" height="74" aria-hidden="true">
+                  <rect x="12" y="10" width="156" height="52" rx="6" fill="var(--bg-elevated)" stroke="var(--border-strong)"/>
+                  <circle cx="48" cy="36" r="10" fill="var(--accent-warm)" opacity="0.85"/>
+                  <circle cx="96" cy="28" r="6" fill="var(--accent-warm)" opacity="0.85"/>
+                  <circle cx="114" cy="46" r="7" fill="var(--accent-warm)" opacity="0.85"/>
+                  <ellipse cx="144" cy="34" rx="9" ry="5" fill="var(--bg-page)" stroke="var(--accent-danger)" stroke-width="1.5"/>
+                  <text x="58" y="72" text-anchor="middle" font-size="9" fill="var(--accent-warm)">強化析出粒子</text>
+                  <text x="144" y="72" text-anchor="middle" font-size="9" fill="var(--accent-danger)">空孔ボイド</text>
+                </svg>
+              </div>
+              <p>ナノサイズの整合析出粒子は超合金やジュラルミンを劇的に強化する一方、鋳造ボイドや非金属介在物は疲労破壊の起点となります。</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Fick's Law Carburizing Diffusion Simulator -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">フィックの拡散法則・鋼の浸炭シミュレーター</h3>
+              <p class="panel-sub">歯車や軸の表面に高温で炭素を拡散させ硬化層をつくる「浸炭処理」を、非定常拡散の誤差関数解とアレニウスの式で計算します。</p>
+            </div>
+            <div class="formula-box">D = D<sub>0</sub> exp(-Q / RT) · x ∝ √(Dt)</div>
+          </div>
+
+          <div class="split-sim">
+            <div class="canvas-frame">
+              <canvas id="diffusion-canvas" height="250" aria-label="浸炭炭素濃度プロファイル"></canvas>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="control-group">
+                <label class="control-label" for="diff-temp-slider">
+                  <span>浸炭温度 T (°C) [オーステナイト域]</span>
+                  <span class="control-val" id="diff-temp-val">930 °C</span>
+                </label>
+                <input type="range" id="diff-temp-slider" min="780" max="1050" step="10" value="930" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="diff-time-slider">
+                  <span>保持時間 t (時間)</span>
+                  <span class="control-val" id="diff-time-val">4.0 時間</span>
+                </label>
+                <input type="range" id="diff-time-slider" min="0.5" max="12" step="0.5" value="4.0" />
+              </div>
+
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-box-label">拡散係数 D</span>
+                  <span class="metric-box-value" id="diff-d-val">—</span>
+                  <span class="metric-box-sub">m²/s (γ-Fe中C)</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">有効浸炭深さ</span>
+                  <span class="metric-box-value" id="diff-depth-val">—</span>
+                  <span class="metric-box-sub">C = 0.40 wt% 到達</span>
+                </div>
+              </div>
+
+              <p class="note-callout is-teal" style="margin:0;">
+                <strong>ポイント：</strong> 拡散距離は時間の平方根 <code>√t</code> に比例するため、硬化深さを2倍にするには保持時間を<strong>4倍</strong>にする必要があります。一方、温度を50°C上げるだけで指数関数的に速くなります。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: Mechanical Properties & Tensile Stress-Strain Simulator
+         ==================================================================== -->
+    <section class="chapter" id="mechanics">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · MECHANICAL BEHAVIOR &amp; STRESS-STRAIN</p>
+          <h2 class="chapter-title">力学特性と応力-ひずみ線図（引張試験シミュレーター）</h2>
+          <p class="chapter-intro">
+            「硬い」「強い」「粘り強い（靭性が高い）」「たわみにくい（剛性が高い）」は、材料工学ではまったく別の物理量です。複数材料を重ね描きしながら、試験片が弾性変形→降伏→加工硬化→ネッキング→破断する過程を観察しましょう。
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">マルチ材料・引張試験シミュレーター（最大3材料の比較表示）</h3>
+              <p class="panel-sub">下のチップで重ね描きする材料を選び、主対象材料のひずみスライダーまたは自動引張を動かしてください。</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn btn-primary btn-sm" id="tensile-play-btn">▶ 引張試験を再生</button>
+              <button type="button" class="btn btn-outline btn-sm" id="tensile-reset-btn">リセット</button>
+            </div>
+          </div>
+
+          <!-- Material Multi-select Checkboxes / Toggles -->
+          <div style="margin-bottom:14px;">
+            <div class="control-label" style="margin-bottom:6px;">
+              <span>比較する材料（クリックでON/OFF · 最大3種）</span>
+              <span style="font-size:0.75rem;color:var(--text-muted);">主観察対象：<strong id="tensile-active-name">SS400（低炭素鋼）</strong></span>
+            </div>
+            <div class="mat-toggle-list" id="tensile-mat-toggles"></div>
+          </div>
+
+          <div class="split-sim">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="canvas-frame">
+                <canvas id="tensile-chart-canvas" height="320" aria-label="応力-ひずみ線図"></canvas>
+              </div>
+
+              <!-- Animated Tensile Specimen -->
+              <div class="specimen-stage">
+                <div class="specimen-header">
+                  <strong>引張試験片の変形・ネッキング可視化</strong>
+                  <span class="regime-badge" id="tensile-regime-badge">弾性域（可逆変形）</span>
+                </div>
+                <div class="canvas-frame">
+                  <canvas id="tensile-specimen-canvas" height="96" aria-label="引張試験片アニメーション"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="control-group">
+                <label class="control-label" for="tensile-focus-select"><span>主観察・試験片アニメーション対象</span></label>
+                <select class="select-field" id="tensile-focus-select"></select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="tensile-strain-slider">
+                  <span>負荷ひずみ ε (%)</span>
+                  <span class="control-val" id="tensile-strain-val">0.00%</span>
+                </label>
+                <input type="range" id="tensile-strain-slider" min="0" max="30" step="0.05" value="6.0" />
+              </div>
+
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-box-label">現在応力 σ</span>
+                  <span class="metric-box-value" id="tensile-cur-stress">—</span>
+                  <span class="metric-box-sub">MPa</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">ヤング率 E</span>
+                  <span class="metric-box-value" id="tensile-e-val">—</span>
+                  <span class="metric-box-sub">GPa（剛性）</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">降伏強さ σ<sub>y</sub></span>
+                  <span class="metric-box-value" id="tensile-sy-val">—</span>
+                  <span class="metric-box-sub">MPa</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">引張強さ σ<sub>B</sub></span>
+                  <span class="metric-box-value" id="tensile-uts-val">—</span>
+                  <span class="metric-box-sub">MPa (UTS)</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">破断伸び δ</span>
+                  <span class="metric-box-value" id="tensile-ef-val">—</span>
+                  <span class="metric-box-sub">%（延性）</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">靭性（吸収エネ）</span>
+                  <span class="metric-box-value" id="tensile-tough-val">—</span>
+                  <span class="metric-box-sub">MJ/m³</span>
+                </div>
+              </div>
+
+              <div class="note-callout" id="tensile-mat-note"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Mechanics Cards: True Stress, Hardness, DBTT -->
+        <div class="grid-3" style="margin-top:20px;">
+          <article class="panel" style="padding:20px;">
+            <h3 style="font-size:1rem;margin-bottom:8px;">公称応力 vs 真応力</h3>
+            <div class="formula-box" style="margin-bottom:10px;font-size:0.82rem;">σ<sub>T</sub> = σ(1 + ε) · ε<sub>T</sub> = ln(1 + ε)</div>
+            <p style="font-size:0.84rem;">
+              ネッキング開始後、公称応力（初期断面積基準）は見かけ上低下しますが、くびれた実断面積で割った<strong>真応力</strong>は破断まで上昇し続けます。
+            </p>
+          </article>
+
+          <article class="panel" style="padding:20px;">
+            <h3 style="font-size:1rem;margin-bottom:8px;">硬さ試験（HV / HRC / HBW）</h3>
+            <div class="formula-box" style="margin-bottom:10px;font-size:0.82rem;">鋼の経験則：σ<sub>B</sub> (MPa) ≈ 3.2 × HV</div>
+            <p style="font-size:0.84rem;">
+              試験片を破壊せず圧子のくぼみで表面の塑性変形抵抗を評価。ビッカース（HV）は薄膜〜超硬まで万能、ロックウェル（HRC）は焼入れ鋼の現場管理の標準です。
+            </p>
+          </article>
+
+          <article class="panel" style="padding:20px;">
+            <h3 style="font-size:1rem;margin-bottom:8px;">低温脆性と DBTT</h3>
+            <div class="formula-box" style="margin-bottom:10px;font-size:0.82rem;">BCC鋼：低温で急激に脆化</div>
+            <p style="font-size:0.84rem;">
+              シャルピー衝撃試験で評価する延性-脆性遷移温度（DBTT）。第二次大戦中のリバティ船真っ二つ事故は、寒冷海面で鋼材がDBTTを下回った歴史的教訓です。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img class="sponsor-logo" src="./assets/hisator-logo.png" width="68" height="68" alt="HisatorNotebook 公式アイコン" decoding="async" />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">材料工学の相図ノート・論文PDF・講義動画・資格対策を、1つのアプリに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、マインドマップ・自由ノート・PDF直接書き込み・動画編集/学習・3大AI連携（ChatGPT / Gemini / Claude、APIキー不要）と317資格試験対策を統合したオールインワン・ワークスペース。状態図や力学公式の体系整理、論文精読、技術士・品質管理検定の学習に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>マインドマップ ＆ 自由ノート</li>
+              <li>PDF直接書き込み ＆ 動画メモ</li>
+              <li>3大AI連携 ＆ 317資格試験対策</li>
+              <li>4画面分割ワークスペース</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 04: Fe-Fe3C Phase Diagram & TTT Heat Treatment
+         ==================================================================== -->
+    <section class="chapter" id="phase">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · PHASE DIAGRAMS &amp; HEAT TREATMENT</p>
+          <h2 class="chapter-title">鉄-炭素（Fe-Fe₃C）平衡状態図と熱処理（TTT線図）</h2>
+          <p class="chapter-intro">
+            材料工学で最も有名な地図が「鉄-セメンタイト状態図」です。平衡冷却で現れる相の比率を「てこの規則」で計算し、さらに急冷（非平衡）によってマルテンサイトやベイナイトを作り分ける熱処理の本質を学びましょう。
+          </p>
+        </div>
+
+        <!-- Fe-Fe3C Interactive Phase Diagram -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">インタラクティブ Fe-Fe₃C 状態図 ＆ てこの規則（Lever Rule）</h3>
+              <p class="panel-sub">状態図の好きな位置をクリックするかスライダーを動かすと、安定相・相分率・顕微鏡組織が即座に更新されます。</p>
+            </div>
+            <div class="tab-bar" id="phase-preset-bar"></div>
+          </div>
+
+          <div class="split-sim">
+            <div class="canvas-frame" style="cursor:crosshair;">
+              <canvas id="phase-canvas" height="345" aria-label="鉄-炭素平衡状態図"></canvas>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="control-group">
+                <label class="control-label" for="phase-c-slider">
+                  <span>炭素濃度 C (wt%)</span>
+                  <span class="control-val" id="phase-c-val">0.45 wt%</span>
+                </label>
+                <input type="range" id="phase-c-slider" min="0.01" max="6.60" step="0.01" value="0.45" />
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="phase-t-slider">
+                  <span>温度 T (°C)</span>
+                  <span class="control-val" id="phase-t-val">650 °C</span>
+                </label>
+                <input type="range" id="phase-t-slider" min="420" max="1590" step="5" value="650" />
+              </div>
+
+              <div class="phase-micro-wrap">
+                <div class="micro-lens" title="平衡ミクロ組織の模式図">
+                  <canvas id="micro-canvas" width="120" height="120" aria-label="金属顕微鏡組織プレビュー"></canvas>
+                </div>
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-warm);font-weight:700;" id="phase-steel-type">亜共析鋼</div>
+                  <h4 style="font-size:0.98rem;margin:2px 0 6px;" id="phase-region-name">—</h4>
+                  <p style="font-size:0.81rem;margin:0;line-height:1.58;" id="phase-desc"></p>
+                </div>
+              </div>
+
+              <!-- Lever Rule Bar -->
+              <div>
+                <div class="control-label">
+                  <span>てこの規則による質量分率</span>
+                  <span class="mono" style="font-size:0.76rem;color:var(--text-muted);" id="lever-summary-label"></span>
+                </div>
+                <div class="lever-bar">
+                  <div class="lever-seg-a" id="lever-seg-a" style="width:50%;"></div>
+                  <div class="lever-seg-b" id="lever-seg-b" style="width:50%;"></div>
+                </div>
+                <div class="lever-legend">
+                  <span id="lever-legend-a"></span>
+                  <span id="lever-legend-b"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TTT Heat Treatment Simulator -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">共析鋼のTTT線図 ＆ 熱処理シミュレーター</h3>
+              <p class="panel-sub">同じ0.77% C鋼でも、800°Cのオーステナイトからの「冷却パス」次第で、軟鋼から超硬刃物、高靭性バネ鋼まで自在に変化します。</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" id="ttt-tabs" style="margin-bottom:18px;">
+            <button type="button" class="tab-btn" data-ttt="anneal">完全焼なまし（炉冷）</button>
+            <button type="button" class="tab-btn" data-ttt="normalize">焼ならし（空冷）</button>
+            <button type="button" class="tab-btn" data-ttt="oil">油焼入れ（油冷）</button>
+            <button type="button" class="tab-btn is-active" data-ttt="water">水焼入れ（急冷）</button>
+            <button type="button" class="tab-btn" data-ttt="austemper">オーステンパ</button>
+            <button type="button" class="tab-btn" data-ttt="qt">焼入れ＋焼戻し（調質）</button>
+          </div>
+
+          <div class="split-sim">
+            <div class="canvas-frame">
+              <canvas id="ttt-canvas" height="310" aria-label="共析鋼TTT線図と冷却曲線"></canvas>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--accent-primary);font-weight:700;" id="ttt-en">Water Quenching</div>
+                <h4 style="font-size:1.12rem;margin-top:2px;" id="ttt-name">水焼入れ（急冷）</h4>
+              </div>
+
+              <div class="metric-strip">
+                <div class="metric-box">
+                  <span class="metric-box-label">硬さ目安</span>
+                  <span class="metric-box-value" style="font-size:0.9rem;" id="ttt-hrc">—</span>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-box-label">引張強さ目安</span>
+                  <span class="metric-box-value" style="font-size:0.9rem;" id="ttt-uts">—</span>
+                </div>
+              </div>
+
+              <div class="metric-box">
+                <span class="metric-box-label">生成ミクロ組織</span>
+                <span class="metric-box-value" style="font-size:0.92rem;font-family:var(--font-sans);" id="ttt-micro">—</span>
+                <span class="metric-box-sub" id="ttt-rate">—</span>
+              </div>
+
+              <div class="metric-box">
+                <span class="metric-box-label">靭性・実用上の特徴</span>
+                <span class="metric-box-value" style="font-size:0.88rem;font-family:var(--font-sans);" id="ttt-tough">—</span>
+              </div>
+
+              <p class="note-callout is-warm" style="margin:0;" id="ttt-mechanism"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: Strengthening Mechanisms, Fatigue, Fracture & Corrosion
+         ==================================================================== -->
+    <section class="chapter" id="strengthening">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · STRENGTHENING, FRACTURE &amp; DEGRADATION</p>
+          <h2 class="chapter-title">金属の4大強化機構と破壊・疲労・腐食の科学</h2>
+          <p class="chapter-intro">
+            金属の塑性変形は「転位の移動」によって起こります。したがって金属を強くする極意はただ一つ——<strong>「結晶の中で転位をいかに動きにくくするか」</strong>。そして壊れ方（疲労・脆性破壊・クリープ・腐食）を先読みして安全設計に活かします。
+          </p>
+        </div>
+
+        <!-- 4 Strengthening Mechanisms -->
+        <div class="grid-4" style="margin-bottom:24px;">
+          <article class="strength-card">
+            <span class="strength-tag">1. 結晶粒微細化強化</span>
+            <h4 style="margin-top:8px;">ホール・ペッチ強化</h4>
+            <p>結晶粒界が転位の運動を堰き止めます。強度と靭性を<strong>同時に高められる唯一の強化法</strong>であり、制御圧延（TMCP鋼）の核心です。</p>
+          </article>
+          <article class="strength-card">
+            <span class="strength-tag">2. 固溶強化</span>
+            <h4 style="margin-top:8px;">溶質原子による格子ひずみ</h4>
+            <p>母相と原子半径の異なる元素（CuにZnを溶かした黄銅、Fe中のC/Mn）が局所応力場を作り、転位移動を阻害します。</p>
+          </article>
+          <article class="strength-card">
+            <span class="strength-tag">3. 加工硬化（転位強化）</span>
+            <h4 style="margin-top:8px;">転位どうしの絡み合い</h4>
+            <p>冷間圧延や伸線で転位密度 ρ が10⁴倍に増えると、転位が互いにジャングルジム状に絡まり合い（Δσ ∝ √ρ）劇的に硬くなります。</p>
+          </article>
+          <article class="strength-card">
+            <span class="strength-tag">4. 析出・分散強化</span>
+            <h4 style="margin-top:8px;">ナノ粒子によるピン止め</h4>
+            <p>ジュラルミンやNi基超合金（γ'相）のように微細な第2相粒子を分散させ、転位が粒子を迂回（オロワン機構）または剪断する抵抗で強化します。</p>
+          </article>
+        </div>
+
+        <!-- Interactive Calculators Row: Hall-Petch & Fracture Mechanics + S-N Curve -->
+        <div class="grid-2">
+          <!-- Hall-Petch Interactive Simulator -->
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:14px;">
+              <div>
+                <h3 class="panel-title">ホール・ペッチの式 ＆ 粒径シミュレーター</h3>
+                <p class="panel-sub">低炭素鋼（σ₀ = 70 MPa, k_y = 0.74 MPa·m¹/²）の粒径 d を変えて降伏強さを計算。</p>
+              </div>
+            </div>
+
+            <div class="canvas-frame" style="margin-bottom:14px;">
+              <canvas id="hallpetch-canvas" height="170" aria-label="多結晶粒サイズ可視化"></canvas>
+            </div>
+
+            <div class="control-group" style="margin-bottom:14px;">
+              <label class="control-label" for="hp-grain-slider">
+                <span>平均結晶粒径 d (μm)</span>
+                <span class="control-val" id="hp-grain-val">25 μm</span>
+              </label>
+              <input type="range" id="hp-grain-slider" min="1" max="200" step="1" value="25" />
+            </div>
+
+            <div class="metric-strip">
+              <div class="metric-box">
+                <span class="metric-box-label">降伏強さ σ<sub>y</sub></span>
+                <span class="metric-box-value" id="hp-sy-val">218 MPa</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box-label">粒界強化寄与 Δσ</span>
+                <span class="metric-box-value" id="hp-delta-val">+148 MPa</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fracture Mechanics & S-N Fatigue Lab -->
+          <div class="panel">
+            <div class="panel-head" style="margin-bottom:14px;">
+              <div>
+                <h3 class="panel-title">破壊力学（限界き裂長さ）＆ 疲労S-N曲線</h3>
+                <p class="panel-sub">破壊条件 K<sub>IC</sub> = Y σ √(πa<sub>c</sub>) と、鉄鋼・アルミの疲労寿命を比較します。</p>
+              </div>
+            </div>
+
+            <div class="canvas-frame" style="margin-bottom:14px;">
+              <canvas id="sn-canvas" height="235" aria-label="S-N疲労曲線"></canvas>
+            </div>
+
+            <div class="grid-2" style="gap:12px;margin-bottom:12px;">
+              <div class="control-group">
+                <label class="control-label" for="frac-mat-select"><span>破壊靭性 K<sub>IC</sub> 材料</span></label>
+                <select class="select-field" id="frac-mat-select">
+                  <option value="85">低合金鋼 (85 MPa√m)</option>
+                  <option value="75">チタン合金 (75 MPa√m)</option>
+                  <option value="30">アルミ A7075 (30 MPa√m)</option>
+                  <option value="4.0">アルミナ (4.0 MPa√m)</option>
+                  <option value="0.75">ガラス (0.75 MPa√m)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="control-label" for="frac-stress-slider">
+                  <span>作用引張応力 σ</span>
+                  <span class="control-val" id="frac-stress-val">240 MPa</span>
+                </label>
+                <input type="range" id="frac-stress-slider" min="60" max="540" step="10" value="240" />
+              </div>
+            </div>
+
+            <div class="metric-strip">
+              <div class="metric-box">
+                <span class="metric-box-label">限界表面き裂長さ a<sub>c</sub></span>
+                <span class="metric-box-value" id="frac-ac-val">—</span>
+                <span class="metric-box-sub">形状係数 Y = 1.12</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-box-label">炭素鋼の疲労判定</span>
+                <span class="metric-box-value" style="font-size:0.9rem;" id="sn-status-val">—</span>
+                <span class="metric-box-sub">疲労限度 260 MPa 基準</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creep & Corrosion Compact Callouts -->
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="note-callout">
+            <strong>高温クリープと単結晶タービン翼：</strong> 絶対融点 T<sub>m</sub> の約 0.4 倍以上では、降伏強さ以下でも原子拡散と粒界すべりにより時間とともに変形が進行（遷移→定常→加速クリープ）します。最新ジェットエンジンのNi基超合金翼は粒界をゼロにした「単結晶」で製造されます。
+          </div>
+          <div class="note-callout is-teal">
+            <strong>電気化学的腐食と防食設計：</strong> 異なる金属を電解液中で接触させると卑な金属が優先腐食する「ガルバニック腐食」が起こります。船体に亜鉛ブロックを付ける<strong>犠牲陽極防食</strong>や、ステンレス鋼の自己修復<strong>不動態皮膜 Cr₂O₃</strong> が社会インフラを錆から守っています。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: Material Selection Lab (Ashby Chart & Composite ROM)
+         ==================================================================== -->
+    <section class="chapter" id="lab">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · MATERIAL SELECTION &amp; COMPOSITES LAB</p>
+          <h2 class="chapter-title">材料選定ラボ — アシュビーマップ ＆ 複合材料（CFRP）実験室</h2>
+          <p class="chapter-intro">
+            「軽くてたわまない航空機主翼」「高強度で割れにくい圧力容器」——設計要求に最適な材料を絞り込むアシュビーマップと、繊維強化複合材料の性能を予測する複合則シミュレーターを操作しましょう。
+          </p>
+        </div>
+
+        <!-- Interactive Ashby Material Selection Chart -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">インタラクティブ・アシュビーマップ（両対数 材料選定図）</h3>
+              <p class="panel-sub">バブルをクリックして材料の詳細データを確認し、性能指数ガイド直線を動かして設計要件を満たす材料をスクリーニングできます。</p>
+            </div>
+            <div class="tab-bar" id="ashby-mode-tabs">
+              <button type="button" class="tab-btn is-active" data-ashby="E_rho">ヤング率 E vs 密度 ρ</button>
+              <button type="button" class="tab-btn" data-ashby="sy_rho">強度 σ<sub>y</sub> vs 密度 ρ</button>
+              <button type="button" class="tab-btn" data-ashby="kic_sy">破壊靭性 K<sub>IC</sub> vs 強度 σ<sub>y</sub></button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div class="tab-bar" id="ashby-family-chips">
+              <button type="button" class="chip-btn is-active" data-family="all">すべて (16)</button>
+              <button type="button" class="chip-btn" data-family="metals">金属</button>
+              <button type="button" class="chip-btn" data-family="composites">複合材料</button>
+              <button type="button" class="chip-btn" data-family="ceramics">セラミックス</button>
+              <button type="button" class="chip-btn" data-family="polymers">高分子</button>
+              <button type="button" class="chip-btn" data-family="natural">天然材</button>
+            </div>
+            <div class="control-group" style="min-width:220px;">
+              <label class="control-label" for="ashby-guide-slider">
+                <span>性能指数ライン位置</span>
+                <span class="control-val" id="ashby-guide-val">標準</span>
+              </label>
+              <input type="range" id="ashby-guide-slider" min="10" max="90" step="1" value="55" />
+            </div>
+          </div>
+
+          <div class="split-sim">
+            <div class="canvas-frame" style="cursor:pointer;">
+              <canvas id="ashby-canvas" height="370" aria-label="アシュビー材料選定マップ"></canvas>
+            </div>
+
+            <div class="ashby-detail-card" id="ashby-detail-card">
+              <div class="ashby-detail-head">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-warm);font-weight:700;" id="ashby-det-family">複合材料</div>
+                  <h4 style="font-size:1.1rem;" id="ashby-det-name">CFRP（炭素繊維複合材）</h4>
+                  <div style="font-family:var(--font-mono);font-size:0.74rem;color:var(--text-muted);" id="ashby-det-en">Carbon Fiber Composite</div>
+                </div>
+              </div>
+              <div class="ashby-prop-grid">
+                <div class="ashby-prop-item"><span>密度 ρ</span><strong id="ashby-det-rho">—</strong></div>
+                <div class="ashby-prop-item"><span>ヤング率 E</span><strong id="ashby-det-e">—</strong></div>
+                <div class="ashby-prop-item"><span>強度 σ<sub>y</sub></span><strong id="ashby-det-sy">—</strong></div>
+                <div class="ashby-prop-item"><span>破壊靭性 K<sub>IC</sub></span><strong id="ashby-det-kic">—</strong></div>
+                <div class="ashby-prop-item"><span>比剛性 E / ρ</span><strong id="ashby-det-spec-e">—</strong></div>
+                <div class="ashby-prop-item"><span>比強度 σ<sub>y</sub> / ρ</span><strong id="ashby-det-spec-sy">—</strong></div>
+              </div>
+              <p style="font-size:0.84rem;margin-bottom:8px;" id="ashby-det-summary"></p>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin:0;"><strong>主な用途：</strong><span id="ashby-det-apps"></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composite Rule of Mixtures (ROM) Simulator -->
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">複合材料（CFRP / GFRP）複合則シミュレーター</h3>
+              <p class="panel-sub">強化繊維と母材（マトリックス）を選び、繊維体積率 V<sub>f</sub> による繊維方向（Voigt）と直角方向（Reuss）の劇的な異方性を計算します。</p>
+            </div>
+            <div class="formula-box">E<sub>1</sub> = V<sub>f</sub>E<sub>f</sub> + (1-V<sub>f</sub>)E<sub>m</sub> · 1/E<sub>2</sub> = V<sub>f</sub>/E<sub>f</sub> + (1-V<sub>f</sub>)/E<sub>m</sub></div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:18px;">
+            <div class="control-group">
+              <label class="control-label" for="rom-fiber"><span>強化繊維 (Fiber)</span></label>
+              <select class="select-field" id="rom-fiber">
+                <option value="pan_cf">PAN系炭素繊維 (E = 294 GPa, ρ = 1.80)</option>
+                <option value="pitch_cf">ピッチ系高弾性炭素繊維 (E = 640 GPa, ρ = 2.12)</option>
+                <option value="eglass">E-ガラス繊維 (E = 73 GPa, ρ = 2.55)</option>
+                <option value="aramid">アラミド繊維 ケブラー49 (E = 131 GPa, ρ = 1.44)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="rom-matrix"><span>母材マトリックス (Matrix)</span></label>
+              <select class="select-field" id="rom-matrix">
+                <option value="epoxy">エポキシ樹脂 (E = 3.5 GPa, ρ = 1.20)</option>
+                <option value="peek">PEEK樹脂 (E = 4.0 GPa, ρ = 1.31)</option>
+                <option value="al">アルミニウム合金 MMC (E = 70 GPa, ρ = 2.70)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="rom-vf-slider">
+                <span>繊維体積率 V<sub>f</sub> (%)</span>
+                <span class="control-val" id="rom-vf-val">60%</span>
+              </label>
+              <input type="range" id="rom-vf-slider" min="10" max="75" step="1" value="60" />
+            </div>
+          </div>
+
+          <div class="metric-strip">
+            <div class="metric-box">
+              <span class="metric-box-label">繊維方向ヤング率 E<sub>1</sub></span>
+              <span class="metric-box-value" id="rom-e1-val">—</span>
+              <span class="metric-box-sub">Voigt 上限モデル</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box-label">直角方向ヤング率 E<sub>2</sub></span>
+              <span class="metric-box-value" id="rom-e2-val">—</span>
+              <span class="metric-box-sub">Reuss 下限モデル</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box-label">複合材密度 ρ<sub>c</sub></span>
+              <span class="metric-box-value" id="rom-rho-val">—</span>
+              <span class="metric-box-sub">g/cm³ (鋼 7.85)</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-box-label">比剛性 (対 鋼 比)</span>
+              <span class="metric-box-value" id="rom-ratio-val">—</span>
+              <span class="metric-box-sub">E<sub>1</sub>/ρ<sub>c</sub> ÷ (E<sub>steel</sub>/ρ<sub>steel</sub>)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: Interactive Quiz (15 Questions) & Glossary (40 Terms)
+         ==================================================================== -->
+    <section class="chapter" id="quiz-glossary">
+      <div class="container">
+        <div class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · QUIZ &amp; GLOSSARY</p>
+          <h2 class="chapter-title">理解度チェッククイズ（15問）＆ 材料工学用語辞書（40語）</h2>
+          <p class="chapter-intro">
+            学んだ知識を4択クイズで確認しましょう。すべての問題に詳しい物理・冶金学的な解説がつきます。下部の用語辞書はカテゴリ絞り込みとキーワード検索に対応しています。
+          </p>
+        </div>
+
+        <!-- Quiz Box -->
+        <div class="quiz-box" style="margin-bottom:32px;">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <div>
+              <h3 class="panel-title">材料工学 理解度チェック（全15問）</h3>
+              <p class="panel-sub" id="quiz-status-line">問題 1 / 15 · スコア 0 点</p>
+            </div>
+            <div class="tab-bar" id="quiz-cat-tabs">
+              <button type="button" class="chip-btn is-active" data-qcat="all">全分野 (15)</button>
+              <button type="button" class="chip-btn" data-qcat="結晶・拡散">結晶・拡散</button>
+              <button type="button" class="chip-btn" data-qcat="力学・破壊">力学・破壊</button>
+              <button type="button" class="chip-btn" data-qcat="状態図・熱処理">状態図・熱処理</button>
+              <button type="button" class="chip-btn" data-qcat="強化と破壊">強化機構</button>
+              <button type="button" class="chip-btn" data-qcat="先端材料">先端材料</button>
+            </div>
+          </div>
+
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:6.6%;"></div>
+          </div>
+
+          <div id="quiz-body"></div>
+        </div>
+
+        <!-- Glossary -->
+        <div class="panel">
+          <div class="panel-head" style="margin-bottom:14px;">
+            <div>
+              <h3 class="panel-title">材料工学 用語辞書（全40語）</h3>
+              <p class="panel-sub" id="glossary-count-label">40 語を表示中</p>
+            </div>
+          </div>
+
+          <div class="glossary-toolbar">
+            <div class="tab-bar" id="glossary-cat-chips">
+              <button type="button" class="chip-btn is-active" data-gcat="all">すべて</button>
+              <button type="button" class="chip-btn" data-gcat="結晶・欠陥">結晶・欠陥</button>
+              <button type="button" class="chip-btn" data-gcat="力学・試験">力学・試験</button>
+              <button type="button" class="chip-btn" data-gcat="状態図・熱処理">状態図・熱処理</button>
+              <button type="button" class="chip-btn" data-gcat="強化・破壊">強化・破壊</button>
+              <button type="button" class="chip-btn" data-gcat="先端・材料選定">先端・材料選定</button>
+            </div>
+            <input
+              type="search"
+              class="input-field glossary-search"
+              id="glossary-search-input"
+              placeholder="用語・英名・キーワードで絞り込み…"
+              aria-label="用語辞書を検索"
+            />
+          </div>
+
+          <div class="glossary-grid" id="glossary-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact PR Strip before Footer
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img class="sponsor-compact-logo" src="./assets/hisator-logo.png" width="46" height="46" alt="HisatorNotebook" decoding="async" />
+            <div class="sponsor-compact-text">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:2px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem;color:var(--text-muted);">Windows / Android 対応</span>
+              </div>
+              <h3>学んだ材料工学を「自分だけの知識マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF書き込み・動画メモ・3大AI・317資格試験対策を1つに統合。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-warm btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Site Footer with Visitor Counter -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="30" height="30" alt="" />
+            <span class="brand-text">
+              <span class="brand-title">材料工学アトラス</span>
+              <span class="brand-sub">Materials Engineering Atlas</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc">
+            結晶構造・拡散・応力ひずみ・鉄-炭素状態図・TTT熱処理・強化機構・アシュビーマップまで、材料工学の本質を動くシミュレーションと図解でわかりやすくまとめた無料Web学習サイトです。
+          </p>
+        </div>
+
+        <!-- Visitor Counter Panel -->
+        <div class="visitor-counter-panel" aria-label="来客数カウンター">
+          <div class="vc-box">
+            <span class="vc-box-label">
+              <span class="vc-live-dot" id="vc-status-dot" aria-hidden="true"></span>
+              累計来客数
+            </span>
+            <span class="vc-box-num mono" id="footer-visitor-count">---</span>
+            <span class="vc-box-sub" id="vc-status-note">リアルタイム集計中</span>
+          </div>
+          <div class="vc-box">
+            <span class="vc-box-label">あなたの訪問回数</span>
+            <span class="vc-box-num mono" id="personal-visit-count">1</span>
+            <span class="vc-box-sub">このブラウザでの記録</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 材料工学アトラス (Materials Engineering Atlas). All rights reserved.</span>
+        <div class="footer-links">
+          <a
+            class="footer-ad-link"
+            id="footer-ad-link"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            <img src="./assets/hisator-logo.png" width="18" height="18" alt="" decoding="async" />
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem;padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/materials-engineering" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-label" hidden>
+    <div class="search-modal">
+      <div class="search-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label class="sr-only" for="global-search-input" id="search-modal-label">サイト内を検索</label>
+        <input type="text" id="global-search-input" placeholder="章・材料・用語を検索（例：マルテンサイト、CFRP、ブラッグ、ヤング率…）" autocomplete="off" />
+        <button type="button" class="icon-btn" id="close-search-btn" style="height:28px;padding:0 8px;font-size:0.74rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-top" id="back-to-top-btn" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./sims.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
