@@ -1117,7 +1117,7 @@ window.MAT_ATLAS_SIMS = (function () {
         fracB: 0,
         compB: 0,
         micro: "liquid",
-        desc: "全体が均一に溶けた溶湯（液相）です。鋳造・製鋼プロセスが行われる温度域です。"
+        desc: "全体が均一に溶けた溶湯（液相）。鋳造・製鋼を行う温度域"
       };
     }
 
@@ -1133,7 +1133,7 @@ window.MAT_ATLAS_SIMS = (function () {
           fracB: 0,
           compB: 0,
           micro: "gamma",
-          desc: "FCC構造のオーステナイト単相。炭素が均一に固溶しており、熱間鍛造・圧延や焼入れ加熱に最適な状態です。"
+          desc: "FCC構造のオーステナイト単相。炭素が均一に固溶し、熱間鍛造・圧延や焼入れ加熱に向く状態"
         };
       }
       if (c <= 4.3) {
@@ -1150,7 +1150,7 @@ window.MAT_ATLAS_SIMS = (function () {
           fracB: 100 - fGamma,
           compB: cLiq,
           micro: "liquid_gamma",
-          desc: "凝固途中の固液共存領域です。液相中から初晶オーステナイト樹枝状晶（デンドライト）が成長します。"
+          desc: "凝固途中の固液共存領域。液相から初晶オーステナイトの樹枝状晶（デンドライト）が成長する"
         };
       }
       const cLiq = invLiquidusRight(t);
@@ -1165,7 +1165,7 @@ window.MAT_ATLAS_SIMS = (function () {
         fracB: fFe3C,
         compB: 6.67,
         micro: "liquid_fe3c",
-        desc: "過共晶鋳鉄の固液共存領域。液相から粗大な針状・板状の初晶セメンタイトが晶出します。"
+        desc: "過共晶鋳鉄の固液共存領域。液相から粗大な針状・板状の初晶セメンタイトが晶出する"
       };
     }
 
@@ -1182,7 +1182,7 @@ window.MAT_ATLAS_SIMS = (function () {
           fracB: 0,
           compB: 0,
           micro: "alpha",
-          desc: "BCC構造の軟質なフェライト単相です。炭素固溶限は最大0.022%と極めて小さいのが特徴です。"
+          desc: "BCC構造の軟らかいフェライト単相。炭素の固溶限は最大0.022%と小さい"
         };
       }
       if (c < 0.77 && t < feCA3(c)) {
@@ -1198,7 +1198,7 @@ window.MAT_ATLAS_SIMS = (function () {
           fracB: 100 - fAlpha,
           compB: cGamma,
           micro: "gamma_alpha",
-          desc: "A3線とA1線の間の2相域。オーステナイト粒界から初析フェライトが析出し、残ったγ相の炭素濃度が0.77%へ濃縮されていきます。"
+          desc: "A3線とA1線の間の2相域。オーステナイト粒界から初析フェライトが析出し、残ったγ相の炭素濃度が0.77%へ高まる"
         };
       }
       if (c <= 2.11 && t >= feCAcm(c)) {
@@ -1212,7 +1212,7 @@ window.MAT_ATLAS_SIMS = (function () {
           fracB: 0,
           compB: 0,
           micro: "gamma",
-          desc: "FCC構造のオーステナイト単相領域。ここから水冷・油冷すればマルテンサイト焼入れが可能です。"
+          desc: "FCC構造のオーステナイト単相領域。ここから水冷・油冷するとマルテンサイトに焼入れできる"
         };
       }
       const cGamma = invAcm(t);
@@ -1229,8 +1229,8 @@ window.MAT_ATLAS_SIMS = (function () {
         micro: c > 2.11 ? "ledeburite" : "gamma_fe3c",
         desc:
           c > 2.11
-            ? "共晶反応（1147°C）完了後の白鋳鉄領域。γ相とセメンタイトが微細に混ざった共晶組織「レデブライト」が存在します。"
-            : "Acm線以下の過共析鋼領域。オーステナイト粒界に沿って網目状の初析セメンタイトが析出します。"
+            ? "共晶反応（1147°C）完了後の白鋳鉄領域。γ相とセメンタイトが微細に混ざった共晶組織「レデブライト」がある"
+            : "Acm線以下の過共析鋼領域。オーステナイト粒界に沿って網目状の初析セメンタイトが析出する"
       };
     }
 
@@ -1247,7 +1247,7 @@ window.MAT_ATLAS_SIMS = (function () {
         fracB: 0,
         compB: 0,
         micro: "alpha",
-        desc: "純鉄に近い軟質・高延性のフェライト単相組織。電磁鉄心や深絞り用極低炭素鋼板に用いられます。"
+        desc: "純鉄に近い軟質・高延性のフェライト単相組織。電磁鉄心や深絞り用の極低炭素鋼板に使う"
       };
     }
 
@@ -1269,7 +1269,7 @@ window.MAT_ATLAS_SIMS = (function () {
         totalAlpha: fTotalAlpha,
         totalFe3C: fTotalFe3C,
         micro: "alpha_pearlite",
-        desc: `軟質な初析フェライトと強固な層状パーライトの複合組織（全相分率：α ${fTotalAlpha.toFixed(1)}% / Fe3C ${fTotalFe3C.toFixed(1)}%）。炭素量が増えるほどパーライト比率が増え硬く強くなります。`
+        desc: `軟質な初析フェライトと強固な層状パーライトの複合組織（全相分率：α ${fTotalAlpha.toFixed(1)}% / Fe3C ${fTotalFe3C.toFixed(1)}%）。炭素量が増えるほどパーライトが増え、硬く強くなる`
       };
     }
     if (Math.abs(c - 0.77) < 0.04) {
@@ -1283,7 +1283,7 @@ window.MAT_ATLAS_SIMS = (function () {
         fracB: fTotalFe3C,
         compB: 6.67,
         micro: "pearlite",
-        desc: "フェライト（約88.7%）とセメンタイト（約11.3%）が交互に重なる100%層状パーライト組織。鉄道レールやピアノ線材に利用されます。"
+        desc: "フェライト（約88.7%）とセメンタイト（約11.3%）が交互に重なる100%層状パーライト組織。鉄道レールやピアノ線材に使う"
       };
     }
     if (c <= 2.11) {
@@ -1299,7 +1299,7 @@ window.MAT_ATLAS_SIMS = (function () {
         fracB: fProFe3C,
         compB: 6.67,
         micro: "pearlite_fe3c",
-        desc: `パーライト粒の周囲を硬い網目状セメンタイトが囲む組織（全相分率：α ${fTotalAlpha.toFixed(1)}% / Fe3C ${fTotalFe3C.toFixed(1)}%）。刃物・ヤスリ・軸受鋼の母材となります。`
+        desc: `パーライト粒の周囲を硬い網目状セメンタイトが囲む組織（全相分率：α ${fTotalAlpha.toFixed(1)}% / Fe3C ${fTotalFe3C.toFixed(1)}%）。刃物・ヤスリ・軸受鋼の母材になる`
       };
     }
     return {
@@ -1312,7 +1312,7 @@ window.MAT_ATLAS_SIMS = (function () {
       fracB: fTotalFe3C,
       compB: 6.67,
       micro: "ledeburite",
-      desc: "多量の硬質セメンタイトを含む白鋳鉄組織。極めて硬く耐摩耗性に優れますが脆い特徴があります（Siを添加して徐冷すると黒鉛が晶出するねずみ鋳鉄になります）。"
+      desc: "硬いセメンタイトを多く含む白鋳鉄組織。硬く耐摩耗性が高いが脆い（Siを加えて徐冷すると黒鉛が晶出したねずみ鋳鉄になる）"
     };
   }
 

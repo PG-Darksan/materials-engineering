@@ -316,7 +316,7 @@
       const peaks = SIMS.drawXrdPattern(xrdCanvas, currentLattice, a, c, currentLambda);
       const top3 = peaks.slice(0, 3);
       if (top3.length === 0) {
-        summaryEl.innerHTML = "<strong>回折ピークなし：</strong> 現在の波長 λ と格子定数 a では 20°〜100° の範囲にブラッグ反射が現れません。";
+        summaryEl.innerHTML = "<strong>回折ピークなし：</strong> 現在の波長 λ と格子定数 a では 20°〜100° の範囲にブラッグ反射が現れない";
       } else {
         const listStr = top3
           .map((p) => `<code>${p.hkl}</code>: 2θ = ${p.twoTheta.toFixed(1)}° (d = ${p.d.toFixed(2)} Å)`)
@@ -827,7 +827,7 @@
             ? "冶金・マテリアルエキスパート"
             : pct >= 50
             ? "材料エンジニア見習い"
-            : "基礎固めフェーズ（シミュレーターで再確認！）";
+            : "基礎固めフェーズ（シミュレーターで復習）";
         statusLine.textContent = `完了 · 最終スコア ${score} / ${total} 問正解 (${pct}%)`;
         progressFill.style.width = "100%";
         quizBody.innerHTML = `
@@ -861,7 +861,7 @@
         </div>
         <div class="quiz-feedback" id="quiz-feedback" hidden></div>
         <div class="quiz-actions">
-          <span style="font-size:0.78rem;color:var(--text-muted);">選択肢をクリックすると即座に解説が表示されます</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);">選択肢をクリックすると解説を表示</span>
           <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" hidden>${idx + 1 === total ? "結果を見る" : "次の問題へ →"}</button>
         </div>`;
 
@@ -928,7 +928,7 @@
 
       gCount.textContent = `${filtered.length} / ${DATA.GLOSSARY.length} 語を表示中`;
       if (filtered.length === 0) {
-        gGrid.innerHTML = `<p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:24px;">該当する用語が見つかりませんでした。</p>`;
+        gGrid.innerHTML = `<p style="grid-column:1/-1;color:var(--text-muted);text-align:center;padding:24px;">該当する用語が無い</p>`;
         return;
       }
 
@@ -1010,7 +1010,7 @@
         : searchIndex.slice(0, 7);
 
       if (hits.length === 0) {
-        resultsEl.innerHTML = `<p style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">一致する項目がありません。</p>`;
+        resultsEl.innerHTML = `<p style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">一致する項目が無い</p>`;
         return;
       }
 
