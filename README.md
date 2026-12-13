@@ -2,7 +2,7 @@
 
 材料工学（マテリアルズ・サイエンス）の核心を、ブラウザ上で動かせる8つの物理・冶金シミュレーターと図解・理解度クイズ・用語辞書で体系的に学べる無料Web学習サイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/materials-engineering/
+- **公開URL（GitHub Pages）**: https://materials-engineering.hisator-notebook.com/
 
 ## 主なコンテンツ
 
